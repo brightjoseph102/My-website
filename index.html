@@ -4,29 +4,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         body {
-            background-color: #000;
+            background-color: #000; /* Back to black */
             color: #00ff00;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
-            font-family: sans-serif;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
         }
         .card {
             border: 2px solid #00ff00;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 30px;
+            border-radius: 15px;
             text-align: center;
-            box-shadow: 0 0 15px #00ff00;
+            box-shadow: 0 0 20px #00ff00;
+            background: rgba(0, 255, 0, 0.05);
+            width: 100%;
+            max-width: 350px;
+            /* This creates the vertical space you wanted */
+            display: flex;
+            flex-direction: column;
+            gap: 40px; 
+        }
+        input {
+            background: #111;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 12px;
+            width: 80%;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        button, .join-btn {
+            background: #00ff00;
+            color: #000;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .line {
+            border-bottom: 1px solid #00ff0044;
+            width: 100%;
         }
     </style>
 </head>
 <body>
     <div class="card">
-        <h1>BRIGHT JOSEPH</h1>
-        <p>This page is running on my phone.</p>
+        <div>
+            <h1 id="userName">BRIGHT JOSEPH</h1>
+            <p>Type your name to join:</p>
+            <input type="text" id="nameInput" placeholder="Enter name...">
+            <button onclick="changeName()">Update Name</button>
+        </div>
+
+        <div class="line"></div> <div>
+            <h3>READY TO JOIN?</h3>
+            <p>Access private terminal:</p>
+            <a href="https://wa.me/256708692777" class="join-btn">CONNECT NOW</a>
+        </div>
     </div>
+
+    <script>
+        function changeName() {
+            const val = document.getElementById('nameInput').value;
+            if(val) document.getElementById('userName').innerText = val.toUpperCase();
+        }
+    </script>
 </body>
 </html>
 
